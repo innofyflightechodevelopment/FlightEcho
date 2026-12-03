@@ -1,0 +1,25 @@
+{
+  "name": "Global Time Variables",
+  "variables": [
+    {
+      "name": "SIMULATION TIME",
+      "isReadOnly": true
+    },
+    {
+      "name": "SIMULATION RATE",
+      "isReadOnly": true
+    },
+    {
+      "name": "ZULU TIME",
+      "isReadOnly": true
+    },
+    {
+      "name": "ZULU DAY OF YEAR",
+      "isReadOnly": true
+    },
+    {
+      "name": "ZULU YEAR",
+      "isReadOnly": true
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "name": "Traffic Light Fix Behavior",
+  "behaviors": [
+    {
+      "name": "Lights Off",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "VISUAL MODEL RADIUS",
+            "comparison": "LESS_THAN_OR_EQUAL",
+            "value": 0.0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "WHILE_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 1
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "LANDING_LIGHTS_SET",
+          "value": 0
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "LOGO_LIGHTS_SET",
+          "value": 0
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "NAV_LIGHTS_SET",
+          "value": 0
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "STROBES_SET",
+          "value": 0
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "TAXI_LIGHTS_SET",
+          "value": 0
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "WING_LIGHTS_SET",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "Lights On",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "VISUAL MODEL RADIUS",
+            "comparison": "GREATER_THAN",
+            "value": 0.0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "delay": 5000,
+        "cooldown": 0,
+        "maxExecutions": 1
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "LANDING_LIGHTS_SET",
+          "variable": "LIGHT LANDING",
+          "tracker": true
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "LOGO_LIGHTS_SET",
+          "variable": "LIGHT LOGO",
+          "tracker": true
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "NAV_LIGHTS_SET",
+          "variable": "LIGHT NAV",
+          "tracker": true
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "STROBES_SET",
+          "variable": "LIGHT STROBE",
+          "tracker": true
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "TAXI_LIGHTS_SET",
+          "variable": "LIGHT TAXI",
+          "tracker": true
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "WING_LIGHTS_SET",
+          "variable": "LIGHT WING",
+          "tracker": true
+        }
+      ]
+    }
+  ]
+}

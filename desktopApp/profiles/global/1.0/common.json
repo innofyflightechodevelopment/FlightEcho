@@ -1,0 +1,20 @@
+{
+  "name": "Global Common Variables",
+  "interpolation": {
+    "method": "HERMITE"
+  },
+  "variables": [
+    "WING FLEX PCT:1",
+    "WING FLEX PCT:2",
+    "WING FLEX PCT:3",
+    "WING FLEX PCT:4",
+    "WING FLEX PCT:5",
+    "WING FLEX PCT:6",
+    "WING FLEX PCT:7",
+    "WING FLEX PCT:8",
+    "WING FLEX PCT:9",
+    "WING FLEX PCT:10",
+    "WING FLEX PCT:11",
+    "WING FLEX PCT:12"
+  ]
+}

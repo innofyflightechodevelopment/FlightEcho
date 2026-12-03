@@ -1,0 +1,59 @@
+{
+  "name": "Global Gear Behavior",
+  "behaviors": [
+    {
+      "name": "Gear Up",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "GEAR HANDLE POSITION",
+            "tracker": true,
+            "comparison": "EQUAL",
+            "value": 0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "GEAR_UP",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "Gear Down",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "GEAR HANDLE POSITION",
+            "tracker": true,
+            "comparison": "EQUAL",
+            "value": 1
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "GEAR_DOWN",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

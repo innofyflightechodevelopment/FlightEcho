@@ -1,0 +1,97 @@
+{
+  "name": "Global Freezer Behavior",
+  "behaviors": [
+    {
+      "name": "Freeze",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "L:FE_V5_SYSTEM_MODE",
+            "comparison": "GREATER_THAN_OR_EQUAL",
+            "value": 4
+          },
+          {
+            "variable": "L:FE_V5_SYSTEM_MODE",
+            "comparison": "LESS_THAN_OR_EQUAL",
+            "value": 5
+          },
+          {
+            "variable": "IS LATITUDE LONGITUDE FREEZE ON",
+            "comparison": "EQUAL",
+            "value": 0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "FREEZE_LATITUDE_LONGITUDE_SET",
+          "value": 1
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "FREEZE_ALTITUDE_SET",
+          "value": 1
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "FREEZE_ATTITUDE_SET",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "Unfreeze",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "L:FE_V5_SYSTEM_MODE",
+            "comparison": "NOT_EQUAL",
+            "value": 4
+          },
+          {
+            "variable": "L:FE_V5_SYSTEM_MODE",
+            "comparison": "NOT_EQUAL",
+            "value": 5
+          },
+          {
+            "variable": "IS LATITUDE LONGITUDE FREEZE ON",
+            "comparison": "EQUAL",
+            "value": 1
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "FREEZE_LATITUDE_LONGITUDE_SET",
+          "value": 0
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "FREEZE_ALTITUDE_SET",
+          "value": 0
+        },
+        {
+          "type": "SEND_EVENT",
+          "event": "FREEZE_ATTITUDE_SET",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

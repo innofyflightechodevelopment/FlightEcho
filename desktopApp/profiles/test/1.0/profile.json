@@ -1,0 +1,15 @@
+{
+  "name": "Test",
+  "version": "1.0",
+  "enabled": true,
+  "match": {
+    "titles": [
+      "Test"
+    ]
+  },
+  "variables": [
+    "@include:global/physics_variables.json"
+  ],
+  "behaviors": [
+  ]
+}

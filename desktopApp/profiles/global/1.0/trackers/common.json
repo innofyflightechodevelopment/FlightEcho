@@ -1,0 +1,41 @@
+{
+  "name": "Global Common Trackers",
+  "variables": [
+    {
+      "name": "SIM ON GROUND",
+      "tracker": true
+    },
+    {
+      "name": "GEAR HANDLE POSITION",
+      "tracker": true
+    },
+    {
+      "name": "FLAPS HANDLE INDEX",
+      "tracker": true
+    },
+    {
+      "name": "SPOILERS HANDLE POSITION",
+      "tracker": true
+    },
+    {
+      "name": "SPOILERS ARMED",
+      "tracker": true
+    },
+    {
+      "name": "BRAKE PARKING POSITION",
+      "tracker": true
+    },
+    {
+      "name": "GEAR STEER ANGLE",
+      "tracker": true
+    },
+    {
+      "name": "BRAKE LEFT POSITION",
+      "tracker": true
+    },
+    {
+      "name": "BRAKE RIGHT POSITION",
+      "tracker": true
+    }
+  ]
+}

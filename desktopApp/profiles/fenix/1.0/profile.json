@@ -1,0 +1,44 @@
+{
+  "name": "Fenix",
+  "version": "1.0",
+  "enabled": true,
+  "match": {
+    "user": true,
+    "cfgTitles": [
+      "FenixA319 CFM",
+      "FenixA319 CFM High Density",
+      "FenixA319 CFM SL",
+      "FenixA319 CFM SL High Density",
+      "FenixA319 IAE",
+      "FenixA319 IAE High Density",
+      "FenixA319 IAE SL",
+      "FenixA319 IAE SL High Density",
+      "FenixA320 CFM",
+      "FenixA320 CFM Blank",
+      "FenixA320 CFM SL",
+      "FenixA320 IAE",
+      "FenixA320 IAE SL",
+      "FenixA321 CFM House Livery",
+      "FenixA321 CFM House Livery Two Class",
+      "FenixA321 CFM SL House Livery",
+      "FenixA321 CFM SL House Livery Two Class",
+      "FenixA321 IAE House Livery",
+      "FenixA321 IAE House Livery Two Class",
+      "FenixA321 IAE SL House Livery",
+      "FenixA321 IAE SL House Livery Two Class"
+    ]
+  },
+  "variables": [
+    "@include:global/1.0/common.json",
+    "@include:global/1.0/physics.json",
+    "@include:global/1.0/trackers/common.json",
+    "@include:fenix/1.0/flight_controls.json",
+    "@include:fenix/1.0/lights.json",
+    "@include:fenix/1.0/sounds.json"
+  ],
+  "behaviors": [
+    "@include:global/1.0/behaviors/freezer.json",
+    "@include:global/1.0/behaviors/gear.json",
+    "@include:global/1.0/behaviors/brakes.json"
+  ]
+}

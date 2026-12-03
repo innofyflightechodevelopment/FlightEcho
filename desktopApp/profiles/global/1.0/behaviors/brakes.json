@@ -1,0 +1,71 @@
+{
+  "name": "Global Brake Behavior",
+  "behaviors": [
+    {
+      "name": "Left Brake Axis",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "L:FE_V5_SYSTEM_MODE",
+            "comparison": "GREATER_THAN_OR_EQUAL",
+            "value": 4
+          },
+          {
+            "variable": "L:FE_V5_SYSTEM_MODE",
+            "comparison": "LESS_THAN_OR_EQUAL",
+            "value": 5
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "AXIS_LEFT_BRAKE_SET",
+          "variable": "BRAKE LEFT POSITION",
+          "tracker": true,
+          "value": 16383
+        }
+      ]
+    },
+    {
+      "name": "Right Brake Axis",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "L:FE_V5_SYSTEM_MODE",
+            "comparison": "GREATER_THAN_OR_EQUAL",
+            "value": 4
+          },
+          {
+            "variable": "L:FE_V5_SYSTEM_MODE",
+            "comparison": "LESS_THAN_OR_EQUAL",
+            "value": 5
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "AXIS_RIGHT_BRAKE_SET",
+          "variable": "BRAKE RIGHT POSITION",
+          "tracker": true,
+          "value": 16383
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "Global Physics Variables",
+  "interpolation": {
+    "method": "HERMITE"
+  },
+  "variables": [
+    "PLANE LATITUDE",
+    "PLANE LONGITUDE",
+    "PLANE ALTITUDE",
+    {
+      "name": "PLANE PITCH DEGREES",
+      "modifiers": [
+        {
+          "type": "MIN",
+          "value": -90.0
+        },
+        {
+          "type": "MAX",
+          "value": 90.0
+        }
+      ]
+    },
+    {
+      "name": "PLANE BANK DEGREES",
+      "modifiers": [
+        {
+          "type": "MIN",
+          "value": -180.0
+        },
+        {
+          "type": "MAX",
+          "value": 180.0
+        }
+      ]
+    },
+    {
+      "name": "PLANE HEADING DEGREES TRUE",
+      "modifiers": [
+        {
+          "type": "MIN",
+          "value": 0.0
+        },
+        {
+          "type": "MAX",
+          "value": 360.0
+        },
+        {
+          "type": "ANGLE",
+          "value": 360.0
+        }
+      ]
+    },
+    "AIRSPEED TRUE",
+    "VELOCITY BODY X",
+    "VELOCITY BODY Y",
+    "VELOCITY BODY Z",
+    "VELOCITY WORLD X",
+    "VELOCITY WORLD Y",
+    "VELOCITY WORLD Z",
+    "ROTATION ACCELERATION BODY X",
+    "ROTATION ACCELERATION BODY Y",
+    "ROTATION ACCELERATION BODY Z",
+    "ROTATION VELOCITY BODY X",
+    "ROTATION VELOCITY BODY Y",
+    "ROTATION VELOCITY BODY Z"
+  ]
+}

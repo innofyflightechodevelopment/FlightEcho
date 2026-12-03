@@ -1,0 +1,44 @@
+{
+  "name": "Traffic Engine Variables",
+  "interpolation": {
+    "method": "HERMITE"
+  },
+  "variables": [
+    {
+      "name": "GENERAL ENG COMBUSTION:1",
+      "interpolation": {
+        "method": "NONE"
+      }
+    },
+    {
+      "name": "GENERAL ENG COMBUSTION:2",
+      "interpolation": {
+        "method": "NONE"
+      }
+    },
+    {
+      "name": "GENERAL ENG COMBUSTION:3",
+      "interpolation": {
+        "method": "NONE"
+      }
+    },
+    {
+      "name": "GENERAL ENG COMBUSTION:4",
+      "interpolation": {
+        "method": "NONE"
+      }
+    },
+    "TURB ENG CORRECTED N1:1",
+    "TURB ENG CORRECTED N1:2",
+    "TURB ENG CORRECTED N1:3",
+    "TURB ENG CORRECTED N1:4",
+    "TURB ENG CORRECTED N2:1",
+    "TURB ENG CORRECTED N2:2",
+    "TURB ENG CORRECTED N2:3",
+    "TURB ENG CORRECTED N2:4",
+    "GENERAL ENG RPM:1",
+    "GENERAL ENG RPM:2",
+    "GENERAL ENG RPM:3",
+    "GENERAL ENG RPM:4"
+  ]
+}

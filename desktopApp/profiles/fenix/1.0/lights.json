@@ -1,0 +1,16 @@
+{
+  "name": "Fenix Lights",
+  "interpolation": {
+    "method": "ROUND"
+  },
+  "variables": [
+    "L:S_OH_EXT_LT_BEACON",
+    "L:S_OH_EXT_LT_LANDING_L",
+    "L:S_OH_EXT_LT_LANDING_R",
+    "L:S_OH_EXT_LT_NAV_LOGO",
+    "L:S_OH_EXT_LT_NOSE",
+    "L:S_OH_EXT_LT_RWY_TURNOFF",
+    "L:S_OH_EXT_LT_STROBE",
+    "L:S_OH_EXT_LT_WING"
+  ]
+}

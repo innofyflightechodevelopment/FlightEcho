@@ -1,0 +1,43 @@
+<resources>
+    <!-- App -->
+    <string name="app_name">FlightEcho V5</string>
+    <string name="copyright">Copyright ® Innofy 2025 🇹🇷</string>
+
+    <!-- Update -->
+    <string name="update_download_button">Download</string>
+    <string name="update_available">A new update is available!</string>
+    <string name="update_not_available">You're up to date!</string>
+    <string name="update_error">Failed to check for updates.</string>
+    <string name="update_download_error">Failed to download the update.</string>
+
+    <!-- Test -->
+    <string name="welcome">Welcome to FlightEcho V5</string>
+
+    <!-- Language -->
+    <string name="language_en">English</string>
+    <string name="language_tr">Turkish</string>
+    <string name="language_th">Thai</string>
+
+    <!-- Sim Connection States -->
+    <string name="sim_status_connecting">Connecting to the simulator...</string>
+    <string name="sim_status_ready">Ready</string>
+    <string name="sim_status_loading_flight">Loading flight...</string>
+    <string name="sim_status_rtc">Rtc</string>
+    <string name="sim_status_waiting_for_flight">Waiting for flight to start...</string>
+    <string name="sim_status_paused">Simulation paused</string>
+    <string name="sim_status_unknown">Unknown</string>
+
+    <!-- Menu -->
+    <string name="menu_support">Support</string>
+    <string name="menu_news">News</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_help">Help</string>
+    <string name="menu_release_notes">Release Notes</string>
+    <string name="menu_restore">Restore</string>
+    <string name="menu_check_updates">Check Updates</string>
+
+    <!-- Settings Categories -->
+    <string name="settings_general">General</string>
+    <string name="settings_traffic">Traffic</string>
+    <string name="settings_profiles">Profiles</string>
+</resources>

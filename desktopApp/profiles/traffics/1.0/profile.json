@@ -1,0 +1,24 @@
+{
+  "name": "Traffics",
+  "version": "1.0",
+  "enabled": true,
+  "match": {
+    "user": false,
+    "radiusMeter": 0,
+    "categories": [
+      "AIRCRAFT"
+    ]
+  },
+  "variables": [
+    "@include:traffics/1.0/physics.json",
+    "@include:traffics/1.0/engines.json",
+    "@include:traffics/1.0/trackers/lights.json",
+    "@include:global/1.0/trackers/common.json"
+  ],
+  "behaviors": [
+    "@include:global/1.0/behaviors/freezer.json",
+    "@include:global/1.0/behaviors/gear.json",
+    "@include:traffics/1.0/behaviors/lights.json",
+    "@include:traffics/1.0/behaviors/lights_fix.json"
+  ]
+}

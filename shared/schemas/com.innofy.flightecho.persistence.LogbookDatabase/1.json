@@ -1,0 +1,289 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "52026c8f6177daf2006be47c7fbb5bc2",
+    "entities": [
+      {
+        "tableName": "flights",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `profileId` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "objects",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `flightId` INTEGER NOT NULL, `trackingId` INTEGER NOT NULL, `startTime` REAL NOT NULL, `isUser` INTEGER NOT NULL, `profileId` TEXT NOT NULL, `category` TEXT, `modelName` TEXT, `tailNumber` TEXT, `flightNumber` TEXT, FOREIGN KEY(`flightId`) REFERENCES `flights`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "flightId",
+            "columnName": "flightId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trackingId",
+            "columnName": "trackingId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startTime",
+            "columnName": "startTime",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isUser",
+            "columnName": "isUser",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "modelName",
+            "columnName": "modelName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tailNumber",
+            "columnName": "tailNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "flightNumber",
+            "columnName": "flightNumber",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_objects_flightId_trackingId",
+            "unique": true,
+            "columnNames": [
+              "flightId",
+              "trackingId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_objects_flightId_trackingId` ON `${TABLE_NAME}` (`flightId`, `trackingId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "flights",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "flightId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "frames",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `flightId` INTEGER NOT NULL, `objectId` INTEGER NOT NULL, `simTime` REAL NOT NULL, `simRate` REAL NOT NULL, `zuluTime` REAL NOT NULL, `zuluDayOfYear` REAL NOT NULL, `zuluYear` REAL NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `altitude` REAL NOT NULL, `pitch` REAL NOT NULL, `bank` REAL NOT NULL, `heading` REAL NOT NULL, `onGround` INTEGER NOT NULL, `airspeed` INTEGER NOT NULL, `closestAirport` TEXT, `payload` BLOB NOT NULL, FOREIGN KEY(`objectId`) REFERENCES `objects`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "flightId",
+            "columnName": "flightId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "objectId",
+            "columnName": "objectId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "simTime",
+            "columnName": "simTime",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "simRate",
+            "columnName": "simRate",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zuluTime",
+            "columnName": "zuluTime",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zuluDayOfYear",
+            "columnName": "zuluDayOfYear",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zuluYear",
+            "columnName": "zuluYear",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "altitude",
+            "columnName": "altitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pitch",
+            "columnName": "pitch",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bank",
+            "columnName": "bank",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "heading",
+            "columnName": "heading",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onGround",
+            "columnName": "onGround",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "airspeed",
+            "columnName": "airspeed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "closestAirport",
+            "columnName": "closestAirport",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "BLOB",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_frames_flightId_simTime_id",
+            "unique": false,
+            "columnNames": [
+              "flightId",
+              "simTime",
+              "id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_frames_flightId_simTime_id` ON `${TABLE_NAME}` (`flightId`, `simTime`, `id`)"
+          },
+          {
+            "name": "index_frames_objectId_simTime",
+            "unique": false,
+            "columnNames": [
+              "objectId",
+              "simTime"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_frames_objectId_simTime` ON `${TABLE_NAME}` (`objectId`, `simTime`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "objects",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "objectId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '52026c8f6177daf2006be47c7fbb5bc2')"
+    ]
+  }
+}

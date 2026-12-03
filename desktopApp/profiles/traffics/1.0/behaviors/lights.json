@@ -1,0 +1,173 @@
+{
+  "name": "Traffic Lights Behavior",
+  "behaviors": [
+    {
+      "name": "Landing Light Behavior",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "LIGHT LANDING",
+            "tracker": true,
+            "comparison": "GREATER_THAN",
+            "value": 0.0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "LANDING_LIGHTS_SET",
+          "variable": "LIGHT LANDING",
+          "tracker": true
+        }
+      ]
+    },
+    {
+      "name": "Logo Light Behavior",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "LIGHT LOGO",
+            "tracker": true,
+            "comparison": "GREATER_THAN",
+            "value": 0.0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "LOGO_LIGHTS_SET",
+          "variable": "LIGHT LOGO",
+          "tracker": true
+        }
+      ]
+    },
+    {
+      "name": "Nav Light Behavior",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "LIGHT NAV",
+            "tracker": true,
+            "comparison": "GREATER_THAN",
+            "value": 0.0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "NAV_LIGHTS_SET",
+          "variable": "LIGHT NAV",
+          "tracker": true
+        }
+      ]
+    },
+    {
+      "name": "Strobe Light Behavior",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "LIGHT STROBE",
+            "tracker": true,
+            "comparison": "GREATER_THAN",
+            "value": 0.0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "STROBES_SET",
+          "variable": "LIGHT STROBE",
+          "tracker": true
+        }
+      ]
+    },
+    {
+      "name": "Taxi Light Behavior",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "LIGHT TAXI",
+            "tracker": true,
+            "comparison": "GREATER_THAN",
+            "value": 0.0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "TAXI_LIGHTS_SET",
+          "variable": "LIGHT TAXI",
+          "tracker": true
+        }
+      ]
+    },
+    {
+      "name": "Wing Light Behavior",
+      "enabled": true,
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "variable": "LIGHT WING",
+            "tracker": true,
+            "comparison": "GREATER_THAN",
+            "value": 0.0
+          }
+        ]
+      },
+      "execution": {
+        "mode": "ON_TRUE",
+        "cooldown": 0,
+        "maxExecutions": 0
+      },
+      "actions": [
+        {
+          "type": "SEND_EVENT",
+          "event": "WING_LIGHTS_SET",
+          "variable": "LIGHT WING",
+          "tracker": true
+        }
+      ]
+    }
+  ]
+}

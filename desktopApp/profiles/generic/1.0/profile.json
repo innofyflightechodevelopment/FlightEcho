@@ -1,0 +1,35 @@
+{
+  "name": "Generic",
+  "version": "1.0",
+  "enabled": true,
+  "match": {
+    "user": true,
+    "cfgTitles": [
+      "FenixA319 CFM",
+      "FenixA319 CFM High Density",
+      "FenixA319 CFM SL",
+      "FenixA319 CFM SL High Density",
+      "FenixA319 IAE",
+      "FenixA319 IAE High Density",
+      "FenixA319 IAE SL",
+      "FenixA319 IAE SL High Density",
+      "FenixA320 CFM",
+      "FenixA320 CFM Blank",
+      "FenixA320 CFM SL",
+      "FenixA320 IAE",
+      "FenixA320 IAE SL",
+      "FenixA321 CFM House Livery",
+      "FenixA321 CFM House Livery Two Class",
+      "FenixA321 CFM SL House Livery",
+      "FenixA321 CFM SL House Livery Two Class",
+      "FenixA321 IAE House Livery",
+      "FenixA321 IAE House Livery Two Class",
+      "FenixA321 IAE SL House Livery",
+      "FenixA321 IAE SL House Livery Two Class"
+    ]
+  },
+  "variables": [
+  ],
+  "behaviors": [
+  ]
+}

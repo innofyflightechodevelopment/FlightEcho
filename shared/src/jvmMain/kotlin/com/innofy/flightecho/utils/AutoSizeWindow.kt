@@ -1,0 +1,166 @@
+package com.innofy.flightecho.utils
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.WindowState
+import androidx.compose.ui.window.rememberWindowState
+import kotlin.math.abs
+
+@Composable
+fun AutoSizeWindow(
+    mode: WindowSizeMode,
+    state: WindowState = rememberWindowState(),
+    extraWidth: Dp = 0.dp,
+    extraHeight: Dp = 0.dp,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    val density = LocalDensity.current
+    val window = LocalFrameWindowScope.current!!.window
+    var measuredContentSize by remember { mutableStateOf<DpSize?>(null) }
+    var lastRequestedSize by remember { mutableStateOf<DpSize?>(null) }
+
+    LaunchedEffect(
+        measuredContentSize,
+        mode,
+        extraWidth,
+        extraHeight
+    ) {
+        if (mode is WindowSizeMode.Fixed) return@LaunchedEffect
+        val contentSize = measuredContentSize ?: return@LaunchedEffect
+
+        val targetSize = when (mode) {
+            is WindowSizeMode.PreferredHeight -> DpSize(
+                width = mode.width,
+                height = (contentSize.height + extraHeight).coerceInRange(
+                    mode.minHeight,
+                    mode.maxHeight
+                )
+            )
+
+            is WindowSizeMode.PreferredWidth -> DpSize(
+                width = (contentSize.width + extraWidth).coerceInRange(
+                    mode.minWidth,
+                    mode.maxWidth
+                ),
+                height = mode.height
+            )
+
+            /*is WindowSizeMode.Unconstrained -> DpSize(
+                width = (contentSize.width + extraWidth).coerceInRange(mode.minWidth, mode.maxWidth),
+                height = (contentSize.height + extraHeight).coerceInRange(mode.minHeight, mode.maxHeight)
+            )*/
+
+            is WindowSizeMode.Fixed -> return@LaunchedEffect
+        }
+
+        val currentSize = state.size
+        val widthDiff = abs(currentSize.width.value - targetSize.width.value)
+        val heightDiff = abs(currentSize.height.value - targetSize.height.value)
+
+        if (lastRequestedSize != targetSize && (widthDiff > 0.1f || heightDiff > 0.1f)) {
+            lastRequestedSize = targetSize
+            state.size = targetSize
+
+            val widthPx = with(density) { targetSize.width.toPx().toInt() }
+            val heightPx = with(density) { targetSize.height.toPx().toInt() }
+            window.setSize(widthPx, heightPx)
+        }
+    }
+
+    val sizeModifier = when (mode) {
+        is WindowSizeMode.PreferredHeight -> Modifier
+            .fillMaxWidth()
+            .wrapContentHeight(unbounded = true)
+
+        is WindowSizeMode.PreferredWidth -> Modifier
+            .wrapContentWidth(unbounded = true)
+            .fillMaxHeight()
+
+        /*is WindowSizeMode.Unconstrained -> Modifier
+            .wrapContentSize(unbounded = true)*/
+
+        is WindowSizeMode.Fixed -> Modifier.fillMaxSize()
+    }
+
+    Box(
+        modifier = modifier
+            .then(sizeModifier)
+            .then(
+                if (mode is WindowSizeMode.Fixed) {
+                    Modifier
+                } else {
+                    Modifier.onSizeChanged { size ->
+                        val dpSize = with(density) {
+                            DpSize(size.width.toDp(), size.height.toDp())
+                        }
+
+                        if (measuredContentSize != dpSize) {
+                            measuredContentSize = dpSize
+                        }
+                    }
+                }
+            )
+    ) {
+        content()
+    }
+}
+
+@Immutable
+sealed interface WindowSizeMode {
+    fun toDpSize(): DpSize
+
+    @Immutable
+    data class PreferredHeight(
+        val width: Dp,
+        val minHeight: Dp = 0.dp,
+        val maxHeight: Dp = Dp.Infinity
+    ) : WindowSizeMode {
+        override fun toDpSize() = DpSize(width, Dp.Unspecified)
+    }
+
+    @Immutable
+    data class PreferredWidth(
+        val height: Dp,
+        val minWidth: Dp = 0.dp,
+        val maxWidth: Dp = Dp.Infinity
+    ) : WindowSizeMode {
+        override fun toDpSize() = DpSize(Dp.Unspecified, height)
+    }
+
+    /*@Immutable
+    data class Unconstrained(
+        val minWidth: Dp = 0.dp,
+        val maxWidth: Dp = Dp.Infinity,
+        val minHeight: Dp = 0.dp,
+        val maxHeight: Dp = Dp.Infinity
+    ) : WindowSizeMode {
+        override fun toDpSize(): WindowSizeProvider =
+            WindowSizeProvider.Unconstrained
+    }*/
+
+    @Immutable
+    data class Fixed(
+        val width: Dp,
+        val height: Dp
+    ) : WindowSizeMode {
+        override fun toDpSize() = DpSize(width, height)
+    }
+}

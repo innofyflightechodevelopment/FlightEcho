@@ -1,0 +1,27 @@
+<resources>
+    <!-- Test -->
+    <string name="welcome">Hoşgeldin</string>
+
+    <!-- Language -->
+    <string name="language_en">İngilizce</string>
+    <string name="language_tr">Türkçe</string>
+    <string name="language_th">Tayca</string>
+
+    <!-- Sim -->
+    <string name="sim_status_connecting">Simülasyona bağlanıyor...</string>
+    <string name="sim_status_ready">Hazır</string>
+    <string name="sim_status_loading_flight">Uçuş yükleniyor...</string>
+    <string name="sim_status_rtc">Rtc</string>
+    <string name="sim_status_waiting_for_flight">Uçuşun başlatılması bekleniyor...</string>
+    <string name="sim_status_paused">Simülasyon duraklatıldı</string>
+    <string name="sim_status_unknown">Bilinmiyor</string>
+
+    <!-- Menu -->
+    <string name="menu_support">Destek</string>
+    <string name="menu_news">Haberler</string>
+    <string name="menu_settings">Ayarlar</string>
+    <string name="menu_help">Yardım</string>
+    <string name="menu_release_notes">Sürüm Notları</string>
+    <string name="menu_restore">Restore</string>
+    <string name="menu_check_updates">Güncellemeleri Kontrol Et</string>
+</resources>

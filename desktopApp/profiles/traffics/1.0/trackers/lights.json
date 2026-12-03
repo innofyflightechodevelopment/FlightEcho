@@ -1,0 +1,29 @@
+{
+  "name": "Traffic Lights Trackers",
+  "variables": [
+    {
+      "name": "LIGHT LANDING",
+      "tracker": true
+    },
+    {
+      "name": "LIGHT LOGO",
+      "tracker": true
+    },
+    {
+      "name": "LIGHT NAV",
+      "tracker": true
+    },
+    {
+      "name": "LIGHT STROBE",
+      "tracker": true
+    },
+    {
+      "name": "LIGHT TAXI",
+      "tracker": true
+    },
+    {
+      "name": "LIGHT WING",
+      "tracker": true
+    }
+  ]
+}

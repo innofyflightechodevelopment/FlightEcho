@@ -1,0 +1,37 @@
+{
+  "name": "Fenix Flight Controls",
+  "interpolation": {
+    "method": "HERMITE"
+  },
+  "variables": [
+    "L:N_FC_BRAKE_LEFT_CAPT",
+    "L:N_FC_BRAKE_RIGHT_CAPT",
+    "L:N_FC_BRAKE_LEFT_FO",
+    "L:N_FC_BRAKE_RIGHT_FO",
+    "L:A320_FC_AIL_L",
+    "L:A320_FC_AIL_R",
+    "L:A320_FC_L_ELEV",
+    "L:A320_FC_R_ELEV",
+    "L:A320_FC_L_ELEVTRIM",
+    "L:A320_FC_R_ELEVTRIM",
+    "L:A320_FC_RUDDER",
+    "L:A320_FC_L_FLAPS",
+    "L:A320_FC_R_FLAPS",
+    "L:A320_FC_L_SLATS",
+    "L:A320_FC_R_SLATS",
+    "L:A320_FC_L_SPLR_1",
+    "L:A320_FC_L_SPLR_2",
+    "L:A320_FC_L_SPLR_3",
+    "L:A320_FC_L_SPLR_4",
+    "L:A320_FC_L_SPLR_5",
+    "L:A320_FC_R_SPLR_1",
+    "L:A320_FC_R_SPLR_2",
+    "L:A320_FC_R_SPLR_3",
+    "L:A320_FC_R_SPLR_4",
+    "L:A320_FC_R_SPLR_5",
+    "L:A320_Engine_Reverser_Left",
+    "L:A320_Engine_Reverser_Right",
+    "L:A320_FC_FLAPS_SHAKE",
+    "L:A320_FC_HORIZONTAL_STAB_SHAKE"
+  ]
+}
